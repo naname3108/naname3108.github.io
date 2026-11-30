@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anh Doan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1014'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='16' fill='%23ff6b57'%3EAD%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Anh Minh Nhat Doan">
+<meta property="og:description" content="Cybersecurity, software development, web development and data analysis.">
+<meta property="og:image" content="https://naname3108.github.io/img/headshot.jpg">
+<meta name="description" content="Anh Minh Nhat Doan: cybersecurity, software development, web development and data analysis portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal site for an ML + security engineer: confident, precise, calm
+   IDEA   a security analyst's detection console: traffic streams in, the model scores it, threats get flagged
+   PICTURE live classifier feed scoring URLs with his phishing model, flagged rows in coral, verdict tally
+   COLOUR night graphite ground, cool ice-blue support, one coral accent for "flagged" and calls to action
+   TYPE   Space Grotesk headings, Inter text, JetBrains Mono only inside the console
+   LAYOUT laptop: name + intro across the top, console full width beneath; phone: stack title, console, links */
+:root{color-scheme:dark;--bg:#0e1014;--panel:#161a21;--panel2:#1c212a;--line:#2a313d;--ink:#e9ecf1;--mute:#9aa3b2;--ice:#8fb8ff;--coral:#ff6b57;--ok:#7fd1b9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.alt{background:var(--panel)}
+.mute{color:var(--mute)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.logo b{color:var(--coral)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+/* hero */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.top{display:grid;grid-template-columns:200px minmax(0,1.3fr) minmax(0,1fr);gap:24px 44px;align-items:end;margin-bottom:36px}
+.photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:var(--panel2);display:block}
+.name{font-size:clamp(40px,6.4vw,76px)}
+.role{font-size:clamp(18px,2vw,22px);color:var(--ice);margin:16px 0 0;font-weight:500}
+.intro p{color:var(--mute);max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--panel2)}
+.btn:hover{border-color:var(--ice)}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#1a0c09}
+.btn.main:hover{filter:brightness(1.08)}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+/* console */
+.console{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#141821,#0f1218);overflow:hidden;box-shadow:0 1px 0 #ffffff0d inset}
+.cbar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);font:13px "JetBrains Mono",monospace;color:var(--mute);flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.feed{padding:8px 0;height:336px;overflow:hidden;position:relative}
+.feed::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,#0f1218)}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) 110px 104px;gap:14px;align-items:center;padding:7px 18px;font:14px "JetBrains Mono",monospace;animation:in .5s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.row .t{color:#6c7585}
+.row .u{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--ok)}
+.tag{justify-self:end;white-space:nowrap;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:#7fd1b91a;color:var(--ok)}
+.row.bad .u{color:var(--coral)}
+.row.bad .meter span{background:var(--coral)}
+.row.bad .tag{background:#ff6b5722;color:var(--coral)}
+.side{border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:18px}
+.big{font:700 clamp(40px,4vw,52px)/1 "Space Grotesk",sans-serif}
+.big small{font-size:16px;color:var(--mute);font-weight:500;margin-left:6px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
+.kv span:nth-child(even){font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tally{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.tally b{background:var(--ok)}.tally i{background:var(--coral)}
+.note{font-size:13px;color:#6c7585;margin-top:10px}
+/* projects */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#projects .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.alt .card{background:var(--bg)}
+.metric{display:flex;align-items:baseline;gap:8px;font-family:"Space Grotesk",sans-serif}
+.metric b{font-size:36px;color:var(--ice);line-height:1}
+.metric span{color:var(--mute);font-size:14px}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.card li{margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.area svg{width:48px;height:48px}
+.area p{color:var(--mute);font-size:15px;margin:0}
+.area ul{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.area-tag{align-self:flex-start;font-size:13px;font-weight:600;color:var(--c);padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.hello{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:center}
+.casual{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+/* experience timeline */
+.tl{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.job{position:relative;padding:0 0 36px 32px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ice)}
+.job.now::before{background:var(--coral);border-color:var(--coral)}
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.when{color:var(--mute);font-size:14px;white-space:nowrap}
+.org{color:var(--ice);margin:4px 0 10px;font-size:15px}
+.job ul{margin:0;padding-left:18px;color:var(--mute);max-width:75ch}
+/* award */
+.award{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:28px}
+.medal{width:120px;height:120px}
+.award ul{margin:10px 0 0;padding-left:18px;color:var(--mute)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.sk h3{font-size:17px;color:var(--ice)}.sk .chips{margin-top:0}
+/* education */
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gpa{font:700 30px "Space Grotesk",sans-serif}
+.gpa small{font-size:15px;color:var(--mute);font-weight:500}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.ways{display:grid;gap:12px}
+.way{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.way code{font:14px "JetBrains Mono",monospace;overflow-wrap:anywhere;color:var(--ink)}
+.copy{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--ice)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:980px){.cbody{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.grid3,.edu,.areas{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){.top{grid-template-columns:180px minmax(0,1fr)}.intro{grid-column:1/-1}}
+@media(max-width:760px){.contact{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 60px 96px}.row .t{display:none}}
+@media(max-width:600px){.top{grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center}.hello{grid-template-columns:96px minmax(0,1fr);gap:18px}.grid3,.edu,.areas,#projects .grid3{grid-template-columns:1fr}.feed{height:280px}.row{font-size:13px;padding:7px 14px;gap:10px}.award{grid-template-columns:1fr}.medal{width:88px;height:88px}.links{gap:4px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">anh<b>.</b>doan</a>
+  <div class="links">
+    <a href="#do">What I do</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a href="https://github.com/naname3108" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <img class="photo" src="img/headshot.jpg" width="640" height="800" alt="Portrait of Anh Minh Nhat Doan">
+    <div>
+      <h1 class="name">Anh Minh Nhat Doan</h1>
+      <p class="role">Cybersecurity, software development, web development and data analysis</p>
+    </div>
+    <div class="intro">
+      <p>I work across the stack: I secure systems, write software in Python, C++, Java and .NET, build for the web with JavaScript, Node.js and React, and turn raw data into answers with SQL, R and machine learning. I placed 4th nationally in a Hack The Box challenge and built a phishing detector scoring 0.996 F1. MS in Information Technology student at Missouri State, with an MS in Computer Science already done.</p>
+      <div class="cta">
+        <a class="btn main" href="#contact">Get in touch</a>
+        <a class="btn" href="https://www.linkedin.com/in/anh-doan-09762925b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="Anh_Doan_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+        <a class="btn" href="https://github.com/naname3108" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="console" aria-label="Animated illustration of the phishing URL classifier">
+    <div class="cbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>phish-detect · random_forest · tfidf</span><span class="live"><i></i>scoring</span></div>
+    <div class="cbody">
+      <div class="feed" id="feed"></div>
+      <div class="side">
+        <div>
+          <div class="big">0.996<small>F1 score</small></div>
+          <div class="note">Random Forest on 235,795 URLs (PhiUSIIL, UCI 2024)</div>
+        </div>
+        <div class="kv">
+          <span>Logistic regression F1</span><span>0.976</span>
+          <span>Emails trained on</span><span>82,486</span>
+          <span>Custom stopwords</span><span>471</span>
+        </div>
+        <div>
+          <div class="kv" style="margin-bottom:8px"><span>This session</span><span id="cnt">0 scored</span></div>
+          <div class="tally"><b id="tOk" style="width:100%"></b><i id="tBad" style="width:0"></i></div>
+          <div class="kv" style="margin-top:8px"><span style="color:var(--ok)">Legit <span id="nOk">0</span></span><span style="color:var(--coral)">Flagged <span id="nBad">0</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">The feed is an illustration with made-up URLs; the scores on the right are the real project results.</p>
+</div></header>
+
+<section class="band" id="do" style="padding-top:0"><div class="wrap">
+  <h2>What I do</h2>
+  <div class="areas">
+    <article class="card area"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 40 10v12c0 11-7 19-16 22C15 41 8 33 8 22V10z" fill="var(--coral)"/><path d="M24 4v40C15 41 8 33 8 22V10z" fill="#000" opacity=".18"/><path d="m17 24 5 5 9-10" fill="none" stroke="#1a0c09" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Cybersecurity</h3>
+      <p>Penetration testing, network security, OSINT, CTFs and intrusion detection with Kali Linux, Wireshark, Nmap and Burp Suite.</p>
+      <ul><li>4th place nationally, CyberSentinel Challenge by Hack The Box</li><li>LSTM intrusion detection with explainable alerts (SHAP, LIME, LEMNA)</li></ul></article>
+    <article class="card area"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="5" fill="var(--ice)"/><rect x="4" y="8" width="40" height="8" rx="4" fill="#000" opacity=".18"/><path d="m14 24-5 5 5 5M34 24l5 5-5 5M27 22l-6 14" fill="none" stroke="#0e1014" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Software development</h3>
+      <p>Python, C, C++, Java and .NET, with Git, Linux, VS Code and IntelliJ. Two computer science degrees behind it.</p>
+      <ul><li>End-to-end ML pipelines from data cleaning to tuned, evaluated models</li><li>MS and BS in Computer Science, Missouri State</li></ul></article>
+    <article class="card area"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="var(--ok)"/><path d="M5 24h38M24 5c-6 6-8 12-8 19s2 13 8 19c6-6 8-12 8-19s-2-13-8-19z" fill="none" stroke="#0e1014" stroke-width="2.5"/><path d="M24 5a19 19 0 0 0 0 38z" fill="#000" opacity=".15"/></svg>
+      <h3>Web development</h3>
+      <p>JavaScript, HTML5, Node.js and React on the front and back end, plus API security know-how.</p>
+      <ul><li>Personal Study Assistant: a Chrome extension that blocks distracting sites during study sessions</li><li>This site: hand-built HTML, CSS and JavaScript, no framework</li></ul></article>
+    <article class="card area"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="8" height="16" rx="2" fill="#ffd27a"/><rect x="20" y="16" width="8" height="26" rx="2" fill="#ffd27a"/><rect x="34" y="6" width="8" height="36" rx="2" fill="#ffd27a"/><rect x="6" y="26" width="4" height="16" fill="#000" opacity=".15"/><rect x="20" y="16" width="4" height="26" fill="#000" opacity=".15"/><rect x="34" y="6" width="4" height="36" fill="#000" opacity=".15"/></svg>
+      <h3>Data analysis</h3>
+      <p>SQL across MySQL, Oracle, SQL Server and SQLite, R and Python for analysis, and ML models that turn findings into decisions.</p>
+      <ul><li>Dropout early warning on 3,630 students, 0.96 AUC</li><li>Competed in Analyze IT and Database Innovators at AITCC</li></ul></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid3">
+    <article class="card">
+      <span class="area-tag" style="--c:var(--coral)">Cybersecurity + data</span>
+      <h3>Phishing detection with machine learning</h3>
+      <div class="metric"><b>0.996</b><span>F1, Random Forest on URLs</span></div>
+      <p class="mute" style="font-size:14px;margin:0">ITC 740 team project with Duy Duc Le, Spring 2026</p>
+      <ul>
+        <li>Trained on 235,795 URLs (PhiUSIIL, UCI 2024) and 82,486 emails from Kaggle, after removing target leakage and corpus contamination.</li>
+        <li>Built a TF-IDF pipeline with a 471-word custom stopword list across six email corpora (Enron, Nazario, SpamAssassin and others) so the model generalises instead of memorising sources.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">TF-IDF</span><span class="chip">Random Forest</span><span class="chip">Decision Tree</span><span class="chip">Logistic Regression</span></div>
+    </article>
+    <article class="card">
+      <span class="area-tag" style="--c:#ffd27a">Data analysis + software</span>
+      <h3>Heart attack risk prediction</h3>
+      <div class="metric"><b>98.48%</b><span>accuracy vs 88% for SVM</span></div>
+      <ul>
+        <li>Machine learning pipeline comparing a Support Vector Machine and a Random Forest classifier on a dataset of more than 1,000 patients.</li>
+        <li>Tuned hyperparameters with GridSearchCV.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Random Forest</span><span class="chip">SVM</span><span class="chip">GridSearchCV</span><span class="chip">Data mining</span></div>
+    </article>
+    <article class="card">
+      <span class="area-tag" style="--c:#ffd27a">Data analysis</span>
+      <h3>Student dropout early warning</h3>
+      <div class="metric"><b>0.96</b><span>AUC, 91.6% accuracy</span></div>
+      <ul>
+        <li>Logistic regression on 3,630 students and 35 academic, financial and demographic features, with 93.4% dropout precision on held-out data.</li>
+        <li>Turned predicted probabilities into a low, moderate and high risk tier system so advisors can step in early.</li>
+      </ul>
+      <div class="chips"><span class="chip">R</span><span class="chip">RStudio</span><span class="chip">pROC</span><span class="chip">Logistic Regression</span><span class="chip">Educational data mining</span></div>
+    </article>
+    <article class="card">
+      <span class="area-tag" style="--c:var(--ok)">Web development</span>
+      <h3>Personal Study Assistant, Chrome extension</h3>
+      <div class="metric"><b>Team of 5</b><span>CSC 450 software engineering, 2022</span></div>
+      <ul>
+        <li>Chrome extension built on Manifest V3 that runs Pomodoro study and break cycles, with presets or custom timings.</li>
+        <li>During study time it blocks every site except an editable whitelist (Blackboard, Google Classroom, Office and others), then unlocks the web for breaks.</li>
+      </ul>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Chrome Extensions API</span><span class="chip">Service workers</span></div>
+      <a class="btn" style="align-self:flex-start" href="https://github.com/naname3108/CSC450-Group-Project" target="_blank" rel="noopener">View code on GitHub</a>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="tl">
+    <div class="job now">
+      <div class="jhead"><h3>Desk Assistant (student worker)</h3><span class="when">May 2025 – present</span></div>
+      <div class="org">Missouri State University, Residence Life · Springfield, MO</div>
+      <ul><li>Maintain accurate resident records and enforce building policies, coordinating with residential staff to keep the building safe and running smoothly.</li></ul>
+    </div>
+    <div class="job">
+      <div class="jhead"><h3>Machine Learning Developer (volunteer)</h3><span class="when">Aug 2024 – Dec 2024</span></div>
+      <div class="org">Missouri State University, Computer Science Department · Springfield, MO</div>
+      <ul>
+        <li>Designed and implemented deep learning intrusion detection models using LSTM networks to improve real-time threat detection.</li>
+        <li>Integrated explainable AI methods (SHAP, LIME, LEMNA) to give security teams local and global feature importance for every alert.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:64px">Competition</h2>
+  <div class="award">
+    <svg class="medal" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M38 6h18l10 34H48z" fill="#3b4a66"/><path d="M82 6H64L54 40h18z" fill="#2c3850"/>
+      <circle cx="60" cy="74" r="40" fill="#ff6b57"/><circle cx="60" cy="74" r="40" fill="url(#g)"/>
+      <circle cx="60" cy="74" r="30" fill="none" stroke="#1a0c09" stroke-opacity=".25" stroke-width="3"/>
+      <text x="60" y="86" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#1a0c09">4th</text>
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient></defs>
+    </svg>
+    <div>
+      <h3>Honorable Mention, CyberSentinel Challenge powered by Hack The Box</h3>
+      <p class="mute" style="margin-top:6px">America's Innovate IT Collegiate Conference (AITCC) · Springfield, MO · March 2026</p>
+      <ul>
+        <li>Placed 4th against collegiate teams from universities nationwide.</li>
+        <li>Competed across five challenges over three days: CyberSentinel, Database Innovators, Network Nexus, Office Innovators and Analyze IT.</li>
+        <li>Active member of A-BITS, the IT student organization at Missouri State.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills" id="skillGrid"></div>
+</div></section>
+
+<section class="band" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <article class="card">
+      <span class="when">Aug 2025 – expected Dec 2027</span>
+      <h3>MS, Information Technology</h3>
+      <div class="gpa">3.63 <small>/ 4.0 GPA</small></div>
+      <p class="mute">Missouri State University, Springfield, MO</p>
+    </article>
+    <article class="card">
+      <span class="when">Jan 2023 – Dec 2024</span>
+      <h3>MS, Computer Science</h3>
+      <div class="gpa">3.54 <small>/ 4.0 GPA</small></div>
+      <p class="mute">Missouri State University. University representative at the 3rd World Conference on eXplainable Artificial Intelligence.</p>
+    </article>
+    <article class="card">
+      <span class="when">Jan 2019 – Dec 2022</span>
+      <h3>BS, Computer Science</h3>
+      <div class="gpa">3.06 <small>/ 4.0 GPA</small></div>
+      <p class="mute">Missouri State University. Dean's List, College of Natural and Applied Sciences, Spring 2021 – Fall 2022.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band alt" id="contact"><div class="wrap contact">
+  <div class="hello">
+    <img class="casual" src="img/casual.jpg" width="560" height="699" alt="Anh outdoors on campus">
+    <div>
+    <h2 style="margin-bottom:16px">Let's talk</h2>
+    <p class="mute" style="max-width:52ch">Open to internships and roles in cybersecurity, software engineering, web development and data analysis. The quickest way to reach me is email or LinkedIn.</p>
+    <a class="btn main" href="Anh_Doan_Resume.pdf" target="_blank" rel="noopener" style="margin-top:8px">Download resume (PDF)</a>
+    </div>
+  </div>
+  <div class="ways">
+    <div class="way"><div><div class="mute" style="font-size:13px">Email</div><code>anhdoan3108.work@gmail.com</code></div><button class="copy" data-copy="anhdoan3108.work@gmail.com">Copy</button></div>
+    <div class="way"><div><div class="mute" style="font-size:13px">LinkedIn</div><code>linkedin.com/in/anh-doan-09762925b</code></div><a class="btn" href="https://www.linkedin.com/in/anh-doan-09762925b/" target="_blank" rel="noopener">Open</a></div>
+    <div class="way"><div><div class="mute" style="font-size:13px">GitHub</div><code>github.com/naname3108</code></div><a class="btn" href="https://github.com/naname3108" target="_blank" rel="noopener">Open</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Anh Minh Nhat Doan</span><span>Springfield, MO · <a href="https://github.com/naname3108" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/anh-doan-09762925b/" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+
+<script>
+{
+  const skills=[
+    ["Cybersecurity",["Network security","Penetration testing","CTF","OSINT","XSS","API security","IDS/IPS","Cryptography","Kali Linux","Wireshark","Nmap","Burp Suite","Hack The Box"]],
+    ["Software development",["Python","C","C++","Java",".NET","Git/GitHub","Linux","VS Code","IntelliJ IDEA"]],
+    ["Web development",["JavaScript","HTML5","Node.js","React","API security"]],
+    ["Data analysis",["SQL","R","Python","MySQL","Oracle","SQL Server","SQLite","ERD design","Normalization","pROC"]],
+    ["Machine learning",["TensorFlow","PyTorch","Keras","scikit-learn","LSTM","CNN","Random Forest","SVM","SHAP","OpenCV"]]
+  ];
+  document.getElementById("skillGrid").innerHTML=skills.map(([h,l])=>`<div class="card sk"><h3>${h}</h3><div class="chips">${l.map(s=>`<span class="chip">${s}</span>`).join("")}</div></div>`).join("");
+
+  const good=["github.com/login","docs.python.org/3/library","missouristate.edu/registrar","accounts.google.com/signin","kaggle.com/datasets","stackoverflow.com/questions","linkedin.com/feed","pytorch.org/get-started","archive.ics.uci.edu/dataset","hackthebox.com/universities","outlook.office.com/mail","scikit-learn.org/stable"];
+  const bad=["paypa1-secure-verify.com/login","micros0ft-account.support/reset","bank-alerts-verify.net/session","apple-id.unlock-now.co/confirm","g00gle-docs.share-file.ru/view","netflix-billing-update.info/pay","login-office365.secure-auth.top","dropbox.file-share-access.cc/doc"];
+  const feed=document.getElementById("feed");
+  let n=0,nb=0,seed=7;
+  const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const add=()=>{
+    const isBad=rnd()<.28;
+    const u=isBad?bad[Math.floor(rnd()*bad.length)]:good[Math.floor(rnd()*good.length)];
+    const p=isBad?.86+rnd()*.13:rnd()*.12;
+    const d=new Date(),t=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,"0")).join(":");
+    const r=document.createElement("div");
+    r.className="row"+(isBad?" bad":"");
+    r.innerHTML=`<span class="t"></span><span class="u"></span><span class="meter"><span style="width:${(p*100).toFixed(0)}%"></span></span><span class="tag">${isBad?"phish "+p.toFixed(2):"legit "+p.toFixed(2)}</span>`;
+    r.querySelector(".t").textContent=t;
+    r.querySelector(".u").textContent=(isBad?"http://":"https://")+u;
+    feed.prepend(r);
+    while(feed.children.length>14)feed.lastChild.remove();
+    n++;if(isBad)nb++;
+    document.getElementById("cnt").textContent=n.toLocaleString()+" scored";
+    document.getElementById("nOk").textContent=n-nb;
+    document.getElementById("nBad").textContent=nb;
+    document.getElementById("tOk").style.width=((n-nb)/n*100)+"%";
+    document.getElementById("tBad").style.width=(nb/n*100)+"%";
+  };
+  for(let i=0;i<10;i++)add();
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(add,1400);
+
+  document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select to copy"}
+    setTimeout(()=>b.textContent="Copy",1800);
+  }));
+}
+</script>
+</body>
+</html>
