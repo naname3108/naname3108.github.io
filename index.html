@@ -214,7 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <article class="card area"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="var(--ok)"/><path d="M5 24h38M24 5c-6 6-8 12-8 19s2 13 8 19c6-6 8-12 8-19s-2-13-8-19z" fill="none" stroke="#0e1014" stroke-width="2.5"/><path d="M24 5a19 19 0 0 0 0 38z" fill="#000" opacity=".15"/></svg>
       <h3>Web development</h3>
       <p>JavaScript, HTML5, Node.js and React on the front and back end, plus API security know-how.</p>
-      <ul><li>Personal Study Assistant: Chrome extension plus a Flask website with logins and gamified stats</li><li>This site: hand-built HTML, CSS and JavaScript, no framework</li></ul></article>
+      <ul><li>PhishCheck: a live phishing link checker with a Flask API</li><li>Personal Study Assistant: Chrome extension plus a Flask website with logins and gamified stats</li><li>This site: hand-built HTML, CSS and JavaScript, no framework</li></ul></article>
     <article class="card area"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="8" height="16" rx="2" fill="#ffd27a"/><rect x="20" y="16" width="8" height="26" rx="2" fill="#ffd27a"/><rect x="34" y="6" width="8" height="36" rx="2" fill="#ffd27a"/><rect x="6" y="26" width="4" height="16" fill="#000" opacity=".15"/><rect x="20" y="16" width="4" height="26" fill="#000" opacity=".15"/><rect x="34" y="6" width="4" height="36" fill="#000" opacity=".15"/></svg>
       <h3>Data analysis</h3>
       <p>SQL across MySQL, Oracle, SQL Server and SQLite, R and Python for analysis, and ML models that turn findings into decisions.</p>
@@ -225,6 +225,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <section class="band alt" id="projects"><div class="wrap">
   <h2>Projects</h2>
   <div class="grid3">
+    <article class="card" style="grid-column:1/-1">
+      <span class="area-tag" style="--c:var(--ok)">Web development + cybersecurity</span>
+      <h3>PhishCheck: phishing link checker</h3>
+      <div class="metric"><b>87%</b><span>accuracy on websites it never saw in training</span></div>
+      <ul>
+        <li>Web app that says whether a link looks like phishing and explains why in plain English. It never opens the link, and the model runs in the browser so links stay private.</li>
+        <li>Character n-gram model plus red-flag rules, a Flask API with rate limiting and security headers, and 47 tests including a check that the JavaScript and Python engines agree.</li>
+      </ul>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">scikit-learn</span><span class="chip">pytest</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="phishcheck/">Try it live</a><a class="btn" href="https://github.com/naname3108/phishcheck" target="_blank" rel="noopener">View code on GitHub</a></div>
+    </article>
     <article class="card">
       <span class="area-tag" style="--c:var(--coral)">Cybersecurity + data</span>
       <h3>Phishing detection with machine learning</h3>
