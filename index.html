@@ -104,6 +104,10 @@ nav .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:12
 .ev h3{font-size:19px}
 .ev p{margin:0;font-size:15px}
 .more{margin-top:auto;color:var(--ice);font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.photos figure{margin:0}
+.photos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}
+.photos figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 /* experience timeline */
 .tl{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
 .job{position:relative;padding:0 0 36px 32px}
@@ -137,7 +141,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:980px){.cbody{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.grid3,.edu,.areas,.events{grid-template-columns:1fr 1fr}}
 @media(max-width:980px){.top{grid-template-columns:180px minmax(0,1fr)}.intro{grid-column:1/-1}}
 @media(max-width:760px){.contact{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 60px 96px}.row .t{display:none}}
-@media(max-width:600px){.top{grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center}.hello{grid-template-columns:96px minmax(0,1fr);gap:18px}.grid3,.edu,.areas,.events,#projects .grid3{grid-template-columns:1fr}.feed{height:280px}.row{font-size:13px;padding:7px 14px;gap:10px}.award{grid-template-columns:1fr}.medal{width:88px;height:88px}.links{gap:4px 14px}}
+@media(max-width:600px){.top{grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center}.hello{grid-template-columns:96px minmax(0,1fr);gap:18px}.grid3,.edu,.areas,.events,.photos,#projects .grid3{grid-template-columns:1fr}.feed{height:280px}.row{font-size:13px;padding:7px 14px;gap:10px}.award{grid-template-columns:1fr}.medal{width:88px;height:88px}.links{gap:4px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -311,7 +315,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <article class="card ev">
       <span class="when">Aug 14–15, 2026 · Seattle, WA</span>
       <h3>Viet Career Conference 2026</h3>
-      <p class="mute">Keynotes, panels, workshops, the Think-A-Thon case competition and company tours with the Vietnamese professional community.</p>
+      <p class="mute">Two days of keynotes, professional and student panels, workshops, company tours and a networking night with the Vietnamese professional community.</p>
       <a class="more" href="https://www.linkedin.com/feed/update/urn:li:activity:7492993386518405120/" target="_blank" rel="noopener">LinkedIn post</a>
     </article>
     <article class="card ev">
@@ -320,6 +324,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <p class="mute">Active member of Missouri State's IT student organization, which hosts talks from industry partners such as Jack Henry and JMARK.</p>
       <a class="more" href="https://www.linkedin.com/company/msu-abits/" target="_blank" rel="noopener">A-BITS on LinkedIn</a>
     </article>
+  </div>
+  <div class="photos">
+    <figure><img src="img/vcc-stage.jpg" width="900" height="675" alt="Viet Career Conference 2026 networking night opening on stage in Seattle" ><figcaption>Networking night, Viet Career Conference 2026, Seattle</figcaption></figure>
+    <figure><img src="img/vcc-room.jpg" width="900" height="675" alt="Panel speakers introduced to a full room at the Viet Career Conference" ><figcaption>Panel session, Viet Career Conference 2026</figcaption></figure>
   </div>
 </div></section>
 
