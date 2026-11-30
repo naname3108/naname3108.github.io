@@ -202,7 +202,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <article class="card area"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="var(--ok)"/><path d="M5 24h38M24 5c-6 6-8 12-8 19s2 13 8 19c6-6 8-12 8-19s-2-13-8-19z" fill="none" stroke="#0e1014" stroke-width="2.5"/><path d="M24 5a19 19 0 0 0 0 38z" fill="#000" opacity=".15"/></svg>
       <h3>Web development</h3>
       <p>JavaScript, HTML5, Node.js and React on the front and back end, plus API security know-how.</p>
-      <ul><li>Personal Study Assistant: a Chrome extension that blocks distracting sites during study sessions</li><li>This site: hand-built HTML, CSS and JavaScript, no framework</li></ul></article>
+      <ul><li>Personal Study Assistant: Chrome extension plus a Flask website with logins and gamified stats</li><li>This site: hand-built HTML, CSS and JavaScript, no framework</li></ul></article>
     <article class="card area"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="8" height="16" rx="2" fill="#ffd27a"/><rect x="20" y="16" width="8" height="26" rx="2" fill="#ffd27a"/><rect x="34" y="6" width="8" height="36" rx="2" fill="#ffd27a"/><rect x="6" y="26" width="4" height="16" fill="#000" opacity=".15"/><rect x="20" y="16" width="4" height="26" fill="#000" opacity=".15"/><rect x="34" y="6" width="4" height="36" fill="#000" opacity=".15"/></svg>
       <h3>Data analysis</h3>
       <p>SQL across MySQL, Oracle, SQL Server and SQLite, R and Python for analysis, and ML models that turn findings into decisions.</p>
@@ -246,13 +246,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     </article>
     <article class="card">
       <span class="area-tag" style="--c:var(--ok)">Web development</span>
-      <h3>Personal Study Assistant, Chrome extension</h3>
+      <h3>Personal Study Assistant: Chrome extension and website</h3>
       <div class="metric"><b>Team of 5</b><span>CSC 450 software engineering, 2022</span></div>
       <ul>
-        <li>Chrome extension prototype on Manifest V3: students pick a Pomodoro-style study session, preset or custom.</li>
-        <li>While a session is on, a background service worker closes any tab outside an editable whitelist (Blackboard, Google Classroom, Office and others), saved with chrome.storage.</li>
+        <li>Chrome extension (Manifest V3) that runs Pomodoro study and break cycles with an on-page countdown timer, and closes any tab outside a PIN-protected whitelist during study time.</li>
+        <li>Flask progress website with sign-up and login (hashed passwords), study stats, and levels and rewards that turn study time into a game.</li>
       </ul>
-      <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Chrome Extensions API</span><span class="chip">Service workers</span></div>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Chrome Extensions API</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">SQL</span></div>
       <a class="btn" style="align-self:flex-start" href="https://github.com/naname3108/CSC450-Group-Project" target="_blank" rel="noopener">View code on GitHub</a>
     </article>
   </div>
