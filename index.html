@@ -142,6 +142,7 @@ nav .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:12
 .copy:hover{border-color:var(--ice)}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pong{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;align-items:center}.pong>div{display:flex;flex-direction:column;gap:12px}.pong img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);image-rendering:pixelated}@media(max-width:700px){.pong{grid-template-columns:1fr}.pong img{max-width:240px}}
 @media(max-width:980px){.photos.four{grid-template-columns:1fr 1fr}.cbody{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.grid3,.edu,.areas,.events{grid-template-columns:1fr 1fr}}
 @media(max-width:980px){.top{grid-template-columns:180px minmax(0,1fr)}.intro{grid-column:1/-1}}
 @media(max-width:760px){.contact{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 60px 96px}.row .t{display:none}}
@@ -235,6 +236,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       </ul>
       <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">scikit-learn</span><span class="chip">pytest</span></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="phishcheck/">Try it live</a><a class="btn" href="https://github.com/naname3108/phishcheck" target="_blank" rel="noopener">View code on GitHub</a><a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7533322916747202560/" target="_blank" rel="noopener">Read the LinkedIn post</a></div>
+    </article>
+    <article class="card" style="grid-column:1/-1">
+      <div class="pong">
+        <div>
+          <span class="area-tag" style="--c:var(--ice)">Software development + AI</span>
+          <h3>Pong AI with a Deep Q-Network</h3>
+          <div class="metric"><b>21–0</b><span>wins every test game against the built-in opponent</span></div>
+          <p class="mute" style="font-size:14px;margin:0">CSC 737 project, Fall 2023, finished in 2026</p>
+          <ul>
+            <li>A CNN learns to play Atari Pong from raw pixels with reinforcement learning (DQN: replay memory, target network, epsilon-greedy exploration).</li>
+            <li>The 2023 version stalled at -17. I found and fixed 7 problems, including a target network that never got its weights copied and too short a reward horizon. Training is now 10x faster and wins 21–0 after 1.07M steps.</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">TensorFlow / Keras</span><span class="chip">Reinforcement learning</span><span class="chip">CNN</span><span class="chip">Gymnasium</span><span class="chip">OpenCV</span></div>
+          <a class="btn" style="align-self:flex-start" href="https://github.com/naname3108/pong-dqn" target="_blank" rel="noopener">View code on GitHub</a>
+        </div>
+        <img src="img/pong.gif" width="320" height="420" alt="The trained AI, the green paddle on the right, winning a game of Pong" loading="lazy">
+      </div>
     </article>
     <article class="card">
       <span class="area-tag" style="--c:var(--coral)">Cybersecurity + data</span>
