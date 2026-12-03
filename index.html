@@ -248,8 +248,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <ul>
         <li>Audited my own home network from an outside cellular connection with Nmap and Shodan. Found game-streaming ports open to anyone and the router's admin login exposed and already indexed on Shodan.</li>
         <li>Replaced port forwarding with a hardened WireGuard VPN (one key per device), turned off UPnP and remote admin, and proved the fix with before-and-after scans and streaming latency tests.</li>
+        <li>Chose WireGuard on the router over Tailscale because it is built into the firmware, protects every device at the network edge, and exposes one UDP port that stays silent to scanners. Next step: rebuild the edge on OPNsense with Suricata IDS to alert on scans.</li>
       </ul>
-      <div class="chips"><span class="chip">Nmap</span><span class="chip">Shodan (OSINT)</span><span class="chip">WireGuard</span><span class="chip">Router hardening</span><span class="chip">Attack surface reduction</span><span class="chip">Technical writing</span></div>
+      <div class="chips"><span class="chip">Nmap</span><span class="chip">Shodan (OSINT)</span><span class="chip">WireGuard</span><span class="chip">Router hardening</span><span class="chip">Zero trust</span><span class="chip">Attack surface reduction</span><span class="chip">Technical writing</span></div>
       <a class="btn" style="align-self:flex-start" href="https://github.com/naname3108/secure-remote-game-streaming" target="_blank" rel="noopener">View project and report on GitHub</a>
     </article>
     <article class="card" style="grid-column:1/-1">
