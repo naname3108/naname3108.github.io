@@ -238,6 +238,21 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="phishcheck/">Try it live</a><a class="btn" href="https://github.com/naname3108/phishcheck" target="_blank" rel="noopener">View code on GitHub</a><a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7533322916747202560/" target="_blank" rel="noopener">Read the LinkedIn post</a></div>
     </article>
     <article class="card" style="grid-column:1/-1">
+      <span class="area-tag" style="--c:var(--coral)">Cybersecurity</span>
+      <h3>Securing remote game streaming: port forwarding vs. WireGuard VPN</h3>
+      <div style="display:flex;gap:16px 40px;flex-wrap:wrap">
+        <div class="metric" style="flex-wrap:wrap;row-gap:4px"><b style="white-space:nowrap">4 → 0</b><span>open TCP services visible from the internet</span></div>
+        <div class="metric" style="flex-wrap:wrap;row-gap:4px"><b style="white-space:nowrap">~6–8 ms</b><span>added latency, 0% dropped frames</span></div>
+      </div>
+      <p class="mute" style="font-size:14px;margin:0">ITC 663 Network Security implementation project, Fall 2026</p>
+      <ul>
+        <li>Audited my own home network from an outside cellular connection with Nmap and Shodan. Found game-streaming ports open to anyone and the router's admin login exposed and already indexed on Shodan.</li>
+        <li>Replaced port forwarding with a hardened WireGuard VPN (one key per device), turned off UPnP and remote admin, and proved the fix with before-and-after scans and streaming latency tests.</li>
+      </ul>
+      <div class="chips"><span class="chip">Nmap</span><span class="chip">Shodan (OSINT)</span><span class="chip">WireGuard</span><span class="chip">Router hardening</span><span class="chip">Attack surface reduction</span><span class="chip">Technical writing</span></div>
+      <a class="btn" style="align-self:flex-start" href="https://github.com/naname3108/secure-remote-game-streaming" target="_blank" rel="noopener">View project and report on GitHub</a>
+    </article>
+    <article class="card" style="grid-column:1/-1">
       <div class="pong">
         <div>
           <span class="area-tag" style="--c:var(--ice)">Software development + AI</span>
